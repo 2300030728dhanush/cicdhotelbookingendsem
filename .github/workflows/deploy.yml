@@ -33,7 +33,6 @@ jobs:
         tags: 2300030728dhanush/hotelbookingcicd-frontend:latest
 
   deploy-pages:
-    needs: build-and-push
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -44,6 +43,7 @@ jobs:
           node-version: 18
       - run: npm ci
       - run: npm run build
+      - run: cp dist/index.html dist/404.html
       - uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
