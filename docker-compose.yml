@@ -14,7 +14,8 @@ services:
 
   backend:
     build: ./backend
-    container_name: hotelcicd-backend
+    image: 2300030728dhanush/hotelbookingcicd-backend:latest
+    container_name: hotelbookingcicd-backend
     ports:
       - "5000:5000"
     environment:
@@ -30,7 +31,8 @@ services:
 
   frontend:
     build: .
-    container_name: hotelcicd-frontend
+    image: 2300030728dhanush/hotelbookingcicd-frontend:latest
+    container_name: hotelbookingcicd-frontend
     ports:
       - "5173:80"
     depends_on:
